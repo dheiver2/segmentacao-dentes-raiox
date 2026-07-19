@@ -1,0 +1,11 @@
+venv/
+Data/
+results/
+Custom_Masks/Masks/
+Original_Masks/Masks/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+pipeline.log
+*.h5
+.DS_Store

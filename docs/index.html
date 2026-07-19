@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmentação de Dentes em Raio-X Panorâmico</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --panel2:#161a20; --text:#e8ecf1; --muted:#9aa4b2;
+    --accent:#4fd1c5; --accent2:#7c8cff; --border:#232830;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f8fa; --panel:#ffffff; --panel2:#f1f3f6; --text:#1a1f27; --muted:#5b6472; --border:#e3e7ec; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 40px;text-align:center}
+  header h1{
+    font-size:clamp(28px,4vw,44px); margin:0 0 12px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{color:var(--muted); font-size:18px; max-width:640px; margin:0 auto}
+  .badges{display:flex; gap:8px; justify-content:center; margin-top:20px; flex-wrap:wrap}
+  .badge{
+    font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--border);
+    background:var(--panel2); color:var(--muted);
+  }
+  .cta{display:flex; gap:12px; justify-content:center; margin-top:28px; flex-wrap:wrap}
+  .btn{
+    padding:11px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14px;
+    border:1px solid var(--border); transition:transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0d10; border:none}
+  .btn.ghost{color:var(--text); background:var(--panel2)}
+
+  section{padding:36px 0}
+  h2{font-size:22px; margin:0 0 18px; display:flex; align-items:center; gap:10px}
+  h2::before{content:""; width:6px; height:22px; border-radius:3px; background:linear-gradient(180deg,var(--accent),var(--accent2))}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px;
+    text-align:center;
+  }
+  .stat .n{font-size:26px; font-weight:700; color:var(--accent)}
+  .stat .l{font-size:12.5px; color:var(--muted); margin-top:4px}
+
+  .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  figure{
+    margin:0; background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    overflow:hidden;
+  }
+  figure img{width:100%; display:block; background:var(--panel2)}
+  figcaption{padding:12px 14px; font-size:13.5px; color:var(--muted)}
+
+  .steps{counter-reset:step; display:grid; gap:12px}
+  .step{
+    display:flex; gap:14px; background:var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:16px 18px; align-items:flex-start;
+  }
+  .step .num{
+    counter-increment:step; flex:none; width:28px; height:28px; border-radius:50%;
+    background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; color:var(--accent);
+  }
+  .step .num::before{content:counter(step)}
+  code{
+    background:var(--panel2); border:1px solid var(--border); padding:2px 6px; border-radius:6px;
+    font-size:0.9em;
+  }
+  pre{
+    background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px;
+    overflow-x:auto; font-size:13.5px;
+  }
+  .note{
+    background:var(--panel2); border:1px solid var(--border); border-left:3px solid var(--accent2);
+    border-radius:10px; padding:14px 16px; font-size:14px; color:var(--muted);
+  }
+  footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:20px}
+  footer a{color:var(--accent)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Segmentação de Dentes em Raio-X Panorâmico</h1>
+    <p>Rede U-Net treinada para segmentação semântica de dentes em radiografias panorâmicas, com análise de componentes conectados para contagem automática.</p>
+    <div class="badges">
+      <span class="badge">TensorFlow / Keras</span>
+      <span class="badge">U-Net</span>
+      <span class="badge">OpenCV</span>
+      <span class="badge">Python</span>
+      <span class="badge">GPL-3.0</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/dheiver2/segmentacao-dentes-raiox">Ver código no GitHub</a>
+      <a class="btn ghost" href="#resultados">Ver resultados</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>Sobre o projeto</h2>
+    <p>
+      Este projeto adapta e traduz para PT-BR o trabalho de
+      <a href="https://github.com/SerdarHelli/Segmentation-of-Teeth-in-Panoramic-X-ray-Image-Using-U-Net">SerdarHelli</a>
+      — o repositório mais estrelado no GitHub para segmentação de dentes em raio-X panorâmico.
+      O objetivo é segmentar automaticamente cada dente em uma imagem de raio-X panorâmico usando
+      uma rede U-Net, e então usar análise de imagem binária (componentes conectados) para contar
+      e medir cada dente individualmente — servindo como base para ferramentas de apoio diagnóstico
+      em odontologia.
+    </p>
+  </section>
+
+  <section id="resultados">
+    <h2>Resultados de um treino de referência</h2>
+    <div class="grid">
+      <div class="stat"><div class="n">0.9472</div><div class="l">F1 score (micro)</div></div>
+      <div class="stat"><div class="n">20</div><div class="l">epochs</div></div>
+      <div class="stat"><div class="n">256×256</div><div class="l">resolução</div></div>
+      <div class="stat"><div class="n">315</div><div class="l">imagens de treino (c/ augmentation)</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">imagens de teste</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">dentes contados (amostra)</div></div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      Treino reduzido (20 epochs / 256px, em vez de 200 epochs / 512px do artigo original) para
+      rodar em CPU num Mac Apple Silicon em tempo viável (~52 min). A contagem de dentes ficou
+      abaixo do esperado (o normal é 28–32) porque a resolução e o número de epochs reduzidos
+      borram a máscara prevista, fundindo dentes vizinhos em poucos componentes conectados.
+      Para resultados de qualidade clínica, é necessário treinar com a resolução e o número de
+      epochs originais.
+    </div>
+  </section>
+
+  <section>
+    <h2>Galeria</h2>
+    <div class="gallery">
+      <figure>
+        <img src="assets/amostras_predicoes.png" alt="Amostras de predição">
+        <figcaption>Raio-X original × máscara real × máscara prevista, para 4 imagens de teste.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/training_history.png" alt="Curvas de treino">
+        <figcaption>Curvas de loss e acurácia ao longo das epochs de treino.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/contornos.png" alt="Contornos dos dentes">
+        <figcaption>Contornos dos dentes desenhados sobre o raio-X original.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cca_resultado.png" alt="Análise de componentes conectados">
+        <figcaption>Análise de componentes conectados: cada dente numerado e medido em pixels.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como rodar localmente</h2>
+    <div class="steps">
+      <div class="step"><span class="num"></span><div>Clone o repositório e crie um ambiente virtual Python.</div></div>
+      <div class="step"><span class="num"></span><div>Instale as dependências (versões compatíveis com Apple Silicon / arm64).</div></div>
+      <div class="step"><span class="num"></span><div>Rode <code>run_pipeline.py</code> — baixa o dataset, treina o U-Net e salva os resultados em <code>results/</code>.</div></div>
+    </div>
+    <pre>git clone https://github.com/dheiver2/segmentacao-dentes-raiox.git
+cd segmentacao-dentes-raiox
+python3 -m venv venv
+source venv/bin/activate
+pip install numpy pillow opencv-python-headless scikit-image pandas scipy \
+            imutils natsort matplotlib scikit-learn tensorflow albumentations
+python3 run_pipeline.py</pre>
+  </section>
+
+  <section>
+    <h2>Créditos</h2>
+    <p>
+      Modelo, dataset de referência e pipeline original por
+      <a href="https://github.com/SerdarHelli">Serdar Helli</a>, baseado no artigo
+      <em>"Tooth Instance Segmentation on Panoramic Dental Radiographs Using U-Nets and Morphological Processing"</em>
+      (Helli &amp; Hamamcı). Dataset original: H. Abdi, S. Kasaei e M. Mehdizadeh,
+      <em>"Automatic segmentation of mandible in panoramic x-ray"</em>, J. Med. Imaging, 2015.
+      Licenciado sob GPL-3.0.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Traduzido, adaptado para execução local e publicado por
+    <a href="https://github.com/dheiver2">dheiver2</a> · 2026
+  </div>
+</footer>
+
+</body>
+</html>
