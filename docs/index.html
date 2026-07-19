@@ -150,8 +150,11 @@
   footer a{color:var(--accent)}
   a{color:var(--accent)}
 
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
-  .reveal.in{opacity:1; transform:none}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+  header .fade{animation:fadeUp .7s ease both}
+  header .fade:nth-child(2){animation-delay:.08s}
+  header .fade:nth-child(3){animation-delay:.16s}
+  header .fade:nth-child(4){animation-delay:.24s}
 
   .top-btn{
     position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%;
@@ -176,7 +179,6 @@
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .reveal{opacity:1; transform:none; transition:none}
     *{animation:none !important; transition-duration:.01ms !important}
   }
 
@@ -205,16 +207,16 @@
 
 <header id="topo">
   <div class="wrap">
-    <h1>Segmentação de Dentes em Raio-X Panorâmico</h1>
-    <p>Rede U-Net treinada para segmentação semântica de dentes em radiografias panorâmicas, com análise de componentes conectados para contagem automática.</p>
-    <div class="badges">
+    <h1 class="fade">Segmentação de Dentes em Raio-X Panorâmico</h1>
+    <p class="fade">Rede U-Net treinada para segmentação semântica de dentes em radiografias panorâmicas, com análise de componentes conectados para contagem automática.</p>
+    <div class="badges fade">
       <span class="badge">TensorFlow / Keras</span>
       <span class="badge">U-Net</span>
       <span class="badge">OpenCV</span>
       <span class="badge">Python</span>
       <span class="badge">GPL-3.0</span>
     </div>
-    <div class="cta">
+    <div class="cta fade">
       <a class="btn primary" href="https://github.com/dheiver2/segmentacao-dentes-raiox">Ver código no GitHub</a>
       <a class="btn ghost" href="#resultados">Ver resultados</a>
     </div>
@@ -223,7 +225,7 @@
 
 <main id="conteudo" class="wrap">
 
-  <section id="sobre" class="reveal">
+  <section id="sobre">
     <h2>Sobre o projeto</h2>
     <p>
       Este projeto adapta e traduz para PT-BR o trabalho de
@@ -236,7 +238,7 @@
     </p>
   </section>
 
-  <section id="resultados" class="reveal">
+  <section id="resultados">
     <h2>Resultados de um treino de referência</h2>
     <div class="grid">
       <div class="stat"><div class="n">0.9472</div><div class="l">F1 score (micro)</div></div>
@@ -256,7 +258,7 @@
     </div>
   </section>
 
-  <section id="galeria" class="reveal">
+  <section id="galeria">
     <h2>Galeria</h2>
     <div class="gallery">
       <figure>
@@ -286,7 +288,7 @@
     </div>
   </section>
 
-  <section id="como-rodar" class="reveal">
+  <section id="como-rodar">
     <h2>Como rodar localmente</h2>
     <div class="steps">
       <div class="step"><span class="num"></span><div>Clone o repositório e crie um ambiente virtual Python.</div></div>
@@ -305,7 +307,7 @@ python3 run_pipeline.py</pre>
     </div>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2>Créditos</h2>
     <p>
       Modelo, dataset de referência e pipeline original por
@@ -335,16 +337,6 @@ python3 run_pipeline.py</pre>
 
 <script>
 (function(){
-  // scroll reveal
-  var els = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:0.12});
-    els.forEach(function(el){ io.observe(el); });
-  } else {
-    els.forEach(function(el){ el.classList.add('in'); });
-  }
 
   // back to top
   var topBtn = document.getElementById('topBtn');
