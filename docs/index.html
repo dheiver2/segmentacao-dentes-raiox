@@ -36,13 +36,39 @@
     :root{ --bg:#f7f8fa; --panel:#ffffff; --panel2:#f1f3f6; --text:#1a1f27; --muted:#5b6472; --border:#e3e7ec; }
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.55;
   }
   .wrap{max-width:980px;margin:0 auto;padding:0 24px}
-  header{padding:72px 0 40px;text-align:center}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--accent); color:#0b0d10;
+    padding:10px 16px; border-radius:8px; z-index:100; font-weight:700; text-decoration:none;
+  }
+  .skip-link:focus{left:16px; top:16px}
+
+  nav.topbar{
+    position:sticky; top:0; z-index:40; backdrop-filter:blur(10px) saturate(140%);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  nav.topbar .inner{
+    max-width:980px; margin:0 auto; padding:14px 24px; display:flex; align-items:center;
+    justify-content:space-between; gap:16px;
+  }
+  nav.topbar .brand{
+    font-weight:800; font-size:15px; display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  nav.topbar .brand .dot{width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  nav.topbar .links{display:flex; gap:22px; font-size:14px}
+  nav.topbar .links a{color:var(--muted); text-decoration:none; transition:color .15s ease}
+  nav.topbar .links a:hover{color:var(--text)}
+  @media (max-width:640px){ nav.topbar .links{display:none} }
+
+  header{padding:64px 0 40px;text-align:center; scroll-margin-top:70px}
   header h1{
     font-size:clamp(28px,4vw,44px); margin:0 0 12px;
     background:linear-gradient(90deg,var(--accent),var(--accent2));
@@ -57,21 +83,24 @@
   .cta{display:flex; gap:12px; justify-content:center; margin-top:28px; flex-wrap:wrap}
   .btn{
     padding:11px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14px;
-    border:1px solid var(--border); transition:transform .15s ease, border-color .15s ease;
+    border:1px solid var(--border); transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
   }
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0d10; border:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0d10; border:none; box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent)}
   .btn.ghost{color:var(--text); background:var(--panel2)}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
-  section{padding:36px 0}
+  section{padding:36px 0; scroll-margin-top:70px}
   h2{font-size:22px; margin:0 0 18px; display:flex; align-items:center; gap:10px}
   h2::before{content:""; width:6px; height:22px; border-radius:3px; background:linear-gradient(180deg,var(--accent),var(--accent2))}
 
   .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px}
   .stat{
     background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px;
-    text-align:center;
+    text-align:center; transition:transform .2s ease, border-color .2s ease;
   }
+  .stat:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--accent) 40%, var(--border))}
   .stat .n{font-size:26px; font-weight:700; color:var(--accent)}
   .stat .l{font-size:12.5px; color:var(--muted); margin-top:4px}
 
@@ -80,7 +109,11 @@
     margin:0; background:var(--panel); border:1px solid var(--border); border-radius:14px;
     overflow:hidden;
   }
-  figure img{width:100%; display:block; background:var(--panel2)}
+  figure button.imgbtn{
+    all:unset; display:block; width:100%; cursor:zoom-in; position:relative;
+  }
+  figure img{width:100%; display:block; background:var(--panel2); aspect-ratio:var(--ar,4/3); object-fit:contain; transition:transform .35s ease}
+  figure button.imgbtn:hover img{transform:scale(1.035)}
   figcaption{padding:12px 14px; font-size:13.5px; color:var(--muted)}
 
   .steps{counter-reset:step; display:grid; gap:12px}
@@ -98,10 +131,17 @@
     background:var(--panel2); border:1px solid var(--border); padding:2px 6px; border-radius:6px;
     font-size:0.9em;
   }
+  .code-wrap{position:relative}
   pre{
     background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px;
-    overflow-x:auto; font-size:13.5px;
+    padding-top:44px; overflow-x:auto; font-size:13.5px; margin:0;
   }
+  .copy-btn{
+    position:absolute; top:8px; right:8px; font-size:12px; padding:6px 12px; border-radius:7px;
+    border:1px solid var(--border); background:var(--panel); color:var(--muted); cursor:pointer;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .copy-btn:hover{color:var(--text); border-color:var(--accent)}
   .note{
     background:var(--panel2); border:1px solid var(--border); border-left:3px solid var(--accent2);
     border-radius:10px; padding:14px 16px; font-size:14px; color:var(--muted);
@@ -109,11 +149,61 @@
   footer{padding:40px 0 60px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:20px}
   footer a{color:var(--accent)}
   a{color:var(--accent)}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  .top-btn{
+    position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%;
+    background:var(--panel); border:1px solid var(--border); color:var(--text); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none;
+    transform:translateY(10px); transition:opacity .25s ease, transform .25s ease; z-index:30;
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.4);
+  }
+  .top-btn.show{opacity:1; pointer-events:auto; transform:none}
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(4,5,7,.92); display:flex; align-items:center; justify-content:center;
+    z-index:100; opacity:0; pointer-events:none; transition:opacity .2s ease; padding:24px;
+  }
+  .lightbox.open{opacity:1; pointer-events:auto}
+  .lightbox img{max-width:min(1100px,92vw); max-height:88vh; border-radius:10px; box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+  .lightbox .lb-close{
+    position:absolute; top:18px; right:24px; width:40px; height:40px; border-radius:50%;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:#fff; font-size:20px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    *{animation:none !important; transition-duration:.01ms !important}
+  }
+
+  @media (max-width:640px){
+    header{padding:44px 0 28px}
+    section{padding:26px 0}
+  }
 </style>
 </head>
 <body>
 
-<header>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="topbar" aria-label="Navegação principal">
+  <div class="inner">
+    <span class="brand"><span class="dot" aria-hidden="true"></span> Segmentação de Dentes</span>
+    <div class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#como-rodar">Como rodar</a>
+      <a href="https://github.com/dheiver2/segmentacao-dentes-raiox">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header id="topo">
   <div class="wrap">
     <h1>Segmentação de Dentes em Raio-X Panorâmico</h1>
     <p>Rede U-Net treinada para segmentação semântica de dentes em radiografias panorâmicas, com análise de componentes conectados para contagem automática.</p>
@@ -131,9 +221,9 @@
   </div>
 </header>
 
-<div class="wrap">
+<main id="conteudo" class="wrap">
 
-  <section>
+  <section id="sobre" class="reveal">
     <h2>Sobre o projeto</h2>
     <p>
       Este projeto adapta e traduz para PT-BR o trabalho de
@@ -146,7 +236,7 @@
     </p>
   </section>
 
-  <section id="resultados">
+  <section id="resultados" class="reveal">
     <h2>Resultados de um treino de referência</h2>
     <div class="grid">
       <div class="stat"><div class="n">0.9472</div><div class="l">F1 score (micro)</div></div>
@@ -166,45 +256,56 @@
     </div>
   </section>
 
-  <section>
+  <section id="galeria" class="reveal">
     <h2>Galeria</h2>
     <div class="gallery">
       <figure>
-        <img src="assets/amostras_predicoes.png" alt="Amostras de predição">
+        <button class="imgbtn" data-full="assets/amostras_predicoes.jpg" aria-label="Ampliar imagem: amostras de predição">
+          <img src="assets/amostras_predicoes.jpg" alt="Amostras de predição" loading="lazy" decoding="async" width="1000" height="1333">
+        </button>
         <figcaption>Raio-X original × máscara real × máscara prevista, para 4 imagens de teste.</figcaption>
       </figure>
       <figure>
-        <img src="assets/training_history.png" alt="Curvas de treino">
+        <button class="imgbtn" data-full="assets/training_history.jpg" aria-label="Ampliar imagem: curvas de treino">
+          <img src="assets/training_history.jpg" alt="Curvas de treino" loading="lazy" decoding="async" width="1200" height="600">
+        </button>
         <figcaption>Curvas de loss e acurácia ao longo das epochs de treino.</figcaption>
       </figure>
       <figure>
-        <img src="assets/contornos.png" alt="Contornos dos dentes">
+        <button class="imgbtn" data-full="assets/contornos.jpg" aria-label="Ampliar imagem: contornos dos dentes">
+          <img src="assets/contornos.jpg" alt="Contornos dos dentes" loading="lazy" decoding="async" width="1400" height="635">
+        </button>
         <figcaption>Contornos dos dentes desenhados sobre o raio-X original.</figcaption>
       </figure>
       <figure>
-        <img src="assets/cca_resultado.png" alt="Análise de componentes conectados">
+        <button class="imgbtn" data-full="assets/cca_resultado.jpg" aria-label="Ampliar imagem: análise de componentes conectados">
+          <img src="assets/cca_resultado.jpg" alt="Análise de componentes conectados" loading="lazy" decoding="async" width="1400" height="635">
+        </button>
         <figcaption>Análise de componentes conectados: cada dente numerado e medido em pixels.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section>
+  <section id="como-rodar" class="reveal">
     <h2>Como rodar localmente</h2>
     <div class="steps">
       <div class="step"><span class="num"></span><div>Clone o repositório e crie um ambiente virtual Python.</div></div>
       <div class="step"><span class="num"></span><div>Instale as dependências (versões compatíveis com Apple Silicon / arm64).</div></div>
       <div class="step"><span class="num"></span><div>Rode <code>run_pipeline.py</code> — baixa o dataset, treina o U-Net e salva os resultados em <code>results/</code>.</div></div>
     </div>
-    <pre>git clone https://github.com/dheiver2/segmentacao-dentes-raiox.git
+    <div class="code-wrap" style="margin-top:14px">
+      <button class="copy-btn" type="button" data-copy>Copiar</button>
+      <pre id="cmd">git clone https://github.com/dheiver2/segmentacao-dentes-raiox.git
 cd segmentacao-dentes-raiox
 python3 -m venv venv
 source venv/bin/activate
 pip install numpy pillow opencv-python-headless scikit-image pandas scipy \
             imutils natsort matplotlib scikit-learn tensorflow albumentations
 python3 run_pipeline.py</pre>
+    </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Créditos</h2>
     <p>
       Modelo, dataset de referência e pipeline original por
@@ -216,7 +317,7 @@ python3 run_pipeline.py</pre>
     </p>
   </section>
 
-</div>
+</main>
 
 <footer>
   <div class="wrap">
@@ -224,6 +325,64 @@ python3 run_pipeline.py</pre>
     <a href="https://github.com/dheiver2">dheiver2</a> · 2026
   </div>
 </footer>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="Voltar ao topo">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Fechar">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  // scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // back to top
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // copy command block
+  var copyBtn = document.querySelector('[data-copy]');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var text = document.getElementById('cmd').innerText;
+      navigator.clipboard.writeText(text).then(function(){
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(function(){ copyBtn.textContent = 'Copiar'; }, 1800);
+      });
+    });
+  }
+
+  // lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.imgbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lbImg.src = btn.getAttribute('data-full');
+      lbImg.alt = btn.querySelector('img').alt;
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.src=''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+</script>
 
 </body>
 </html>
